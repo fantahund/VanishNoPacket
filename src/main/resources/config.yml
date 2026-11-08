@@ -22,6 +22,9 @@ effects:
 permtest: false
 debug: false
 soundOnVanish: true
+hidetraces:
+    # vanished players do not push other players and mobs
+    collision: false
 vanishedActionBarMessage: '&&3&&lYou are vanished!'
 configVersionDoNotTouch: 
     SeriouslyThisWillEraseYourConfig: 7

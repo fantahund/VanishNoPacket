@@ -34,6 +34,8 @@ public final class VanishManager {
     private final VanishPlugin plugin;
     private final Set<UUID> vanishedPlayers = ConcurrentHashMap.newKeySet();
     private final Map<UUID, Boolean> sleepIgnored = new HashMap<UUID, Boolean>();
+    /** players whose collision was turned off by vanish, so only those are turned back on */
+    private final Set<UUID> collisionDisabled = ConcurrentHashMap.newKeySet();
     private final Set<UUID> bats = new HashSet<UUID>();
     private final VanishAnnounceManipulator announceManipulator;
     private final Random random = new Random();
@@ -432,23 +434,27 @@ public final class VanishManager {
     }
 
     /**
-     * Mutes sounds made by the player (steps, falling, soul speed...) and stops pushing
+     * Stops pushing, if enabled in the config. Sounds need nothing: Paper only sends a player's sounds to players who can see them.
+     * Collision is only changed if the player collides right now, so a value set by another plugin is left alone.
      *
      * @param player the vanished player
      */
     void applyTraces(Player player) {
-        player.setSilent(true);
-        player.setCollidable(false);
+        if (Settings.getHideCollision() && player.isCollidable()) {
+            player.setCollidable(false);
+            this.collisionDisabled.add(player.getUniqueId());
+        }
     }
 
     /**
-     * Undoes applyTraces, so silent is not saved into the player data
+     * Undoes applyTraces, unless another plugin changed the value in the meantime
      *
      * @param player the formerly vanished player
      */
     void resetTraces(Player player) {
-        player.setSilent(false);
-        player.setCollidable(true);
+        if (this.collisionDisabled.remove(player.getUniqueId()) && !player.isCollidable()) {
+            player.setCollidable(true);
+        }
     }
 
     void onPluginDisable() {

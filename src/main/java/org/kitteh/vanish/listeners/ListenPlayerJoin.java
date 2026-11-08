@@ -24,9 +24,6 @@ public final class ListenPlayerJoin implements Listener {
         this.plugin.getManager().resetSeeing(event.getPlayer());
         if (VanishPerms.joinVanished(event.getPlayer())) {
             this.plugin.getManager().toggleVanishQuiet(event.getPlayer(), false);
-        } else {
-            // in case silent was saved into the player data (crash while vanished)
-            event.getPlayer().setSilent(false);
         }
         this.plugin.hooksJoin(event.getPlayer());
     }

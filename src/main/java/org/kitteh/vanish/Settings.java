@@ -12,6 +12,7 @@ public final class Settings {
     private static int lightningEffectCount;
     private static boolean soundOnVanish;
     private static String vanishedActionBarMessage;
+    private static boolean hideCollision;
 
     private static final int confVersion = 7; // Tracking config version
 
@@ -41,6 +42,10 @@ public final class Settings {
 
     public static boolean getSoundOnVanish() {
         return Settings.soundOnVanish;
+    }
+
+    public static boolean getHideCollision() {
+        return Settings.hideCollision;
     }
 
     public static String getVanishedActionBarMessage() {
@@ -96,6 +101,7 @@ public final class Settings {
             Settings.lightningEffectCount = 1;
         }
         Settings.soundOnVanish = config.getBoolean("soundOnVanish", true);
+        Settings.hideCollision = config.getBoolean("hidetraces.collision", false);
         Settings.vanishedActionBarMessage = config.getString("vanishedActionBarMessage", "&&3&&lYou are vanished!").replace("&&", String.valueOf(LegacyComponentSerializer.SECTION_CHAR));
         if (config.getBoolean("debug", false)) {
             Debuggle.itsGoTime(plugin);
